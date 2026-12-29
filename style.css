@@ -1,0 +1,235 @@
+/* AUTHENTIC Sans Condensed 90 (Christina Janus and Desmond Wong): all the text. It has no Cyrillic, so the Ukrainian is in TikTok Sans (Open Font License) */
+@font-face{font-family:"AUTHENTIC Sans";src:url(fonts/authentic-sans.woff2) format("woff2");font-display:swap;ascent-override:105.7%;descent-override:31.7%;line-gap-override:0%}
+@font-face{font-family:"TikTok Sans";src:url(fonts/tiktok-sans-cyrillic.woff2) format("woff2");font-weight:300 700;font-stretch:75% 100%;font-display:swap;size-adjust:105.7%;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+/* Arial in the same size, so nothing jumps while the font loads */
+@font-face{font-family:"Text Fallback";src:local("Arial");size-adjust:82.6%;ascent-override:128%;descent-override:38.4%;line-gap-override:0%}
+/* Redaction (MCKL, Open Font License): only the seven words on the map. The numbered cuts are its worn copies */
+@font-face{font-family:Redaction;src:url(fonts/redaction.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Redaction 20";src:url(fonts/redaction-20.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Redaction 35";src:url(fonts/redaction-35.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Redaction 50";src:url(fonts/redaction-50.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Redaction 70";src:url(fonts/redaction-70.woff2) format("woff2");font-display:swap}
+@font-face{font-family:PROTEST;src:url(fonts/protest.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"dots.ttf";src:url(fonts/dots.woff2) format("woff2");font-weight:1 100;font-display:swap}
+@font-face{font-family:"Las Vagus";src:url(fonts/las-vagus.woff2) format("woff2");font-weight:1 100;font-display:swap}
+
+/* THE SYSTEM: change the look of the whole site here */
+:root{color-scheme:light;
+  /* colour */
+  --paper:#fbfb96;   /* page */
+  --ink:#141400;     /* text */
+  --red:#c4101b;     /* icons, words, whatever is chosen */
+  --soft:#55551c;    /* second line of text */
+  --tile:#efef78;    /* behind icons */
+  --on-red:#fff;
+  /* type: six sizes */
+  --font:"AUTHENTIC Sans","TikTok Sans","Text Fallback",Arial,sans-serif;   /* everything */
+  --width:80%;       /* how narrow the Ukrainian letters are, next to AUTHENTIC Sans Condensed */
+  --words:Redaction,Georgia,serif;                      /* the seven words on the map */
+  --size:1.15;       /* ALL the text at once: 1 is the old size, 1.15 is 15% bigger. Not the words on the map or the typefaces you can type in */
+  --small:calc(.875rem*var(--size));   /* captions, second lines */
+  --base:calc(1rem*var(--size));       /* almost everything */
+  --read:calc(1.25rem*var(--size));    /* project texts, intro */
+  --word:calc(1.625rem*var(--size));   /* list titles */
+  --key:2.5rem;      /* the seven words on the map. They grow and shrink with it */
+  /* the grid: 12 columns. Text uses 1 to 4, pictures 5 to 12, a square is 3 wide, the map uses all 12 */
+  --edge:clamp(1rem,2.5vw,3rem);     /* margin left and right */
+  --top:clamp(.875rem,2.5vh,1.75rem);    /* margin top and bottom */
+  --gut:clamp(12px,1.4vw,24px);      /* space between columns and pictures */
+  --swan:clamp(27px,min(3.12vw,5.3vh),54px);
+  --gap:clamp(20px,4vh,44px);   /* space under the top line and under titles */
+  --head:calc(var(--top) + var(--swan) + var(--gap));--foot:var(--top);
+  --bar:calc(clamp(.9375rem,1.4vw,1.5rem)*var(--size));   /* name, About, Email */
+  --names:calc(clamp(1.25rem,min(2.35vw,calc((100vh - var(--head) - var(--foot))/25.8)),2.5rem)*var(--size));   /* group titles. The whole list fits one screen */
+  --row:.625rem;
+  /* movement */
+  --calm:.4s ease;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 var(--base)/1.45 var(--font);font-stretch:var(--width);-webkit-text-size-adjust:100%;text-size-adjust:100%;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+b{font-weight:600}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+main:focus{outline:0}
+h1,h2,p,dl,dd,figure,ul{margin:0;padding:0}
+ul{list-style:none}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
+header,.split,.top,.cols,.about,.more{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding-left:var(--edge);padding-right:var(--edge)}
+header{align-items:start;padding-top:var(--top);min-height:var(--head);font:400 var(--bar)/1.12 var(--font);font-stretch:var(--width)}
+/* the swan comes first and starts on the same line as the list */
+.name{grid-column:1/9;display:flex;gap:.6em;width:max-content;max-width:100%}.name img{width:auto;height:var(--swan)}.name b{font-weight:400}.name small{font-size:max(calc(.75rem*var(--size)),.8em)}
+.abt{grid-column:12;justify-self:end}
+.abt{padding-bottom:12px;transition:color var(--calm)}
+.name:hover b,.abt:hover,.abt[aria-current]{color:var(--red)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main{flex:1;display:flex;flex-direction:column}
+.gap{display:inline-block;font-size:var(--small);line-height:1.3;color:var(--red);border:1px dashed var(--red);padding:2px 7px;margin:0 6px 6px 0}
+.art{display:block;overflow:hidden}
+.art svg,.art img{display:block;width:100%;height:100%;object-fit:cover}
+.t,.side span,.side small{transition:color var(--calm)}
+.say{font-size:var(--read);line-height:1.3;max-width:34em}
+
+/* connections */
+.split{flex:1}
+.side{grid-area:1/1/2/5}.slides{grid-area:1/5/2/13}
+/* the map takes the whole first screen. --peek: how much of the work already shows under it */
+.home{--peek:clamp(84px,13vh,130px);padding:0 var(--edge) calc(var(--top)*3)}
+.stage{display:flex;min-height:440px;height:calc(100vh - var(--head) - var(--peek) + var(--gap));margin-top:calc(var(--gap)*-1);position:relative}
+/* the squares: four in a row, a group takes as many as it has */
+.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--top)*2.4) var(--gut);align-items:start}
+.group{grid-column:span var(--n);display:grid;grid-template-columns:subgrid;row-gap:calc(var(--gut)*1.2);scroll-margin-top:var(--top)}
+.group h2,.chosen{grid-column:1/-1}
+.works h2{font-weight:400;font-size:calc(clamp(1.5rem,2.3vw,2.5rem)*var(--size));line-height:1.15}.works h2 a:hover{color:var(--red)}
+.chosen{display:flex;align-items:baseline;gap:.4em 1.4em;flex-wrap:wrap}.chosen h2{font-family:var(--words);color:var(--red)}.chosen .all{margin:0}
+.sq{display:block;min-width:0}
+.pic{display:block;aspect-ratio:1;overflow:hidden;background:var(--tile)}
+.pic img,.pic svg{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.3,1.2,.5,1)}.pic svg{padding:22%}
+.sq:hover img,.sq:focus-visible img{transform:scale(1.035)}
+.sq .t,.reel .t{display:block;margin-top:.5em;font-size:calc(clamp(1rem,1.25vw,1.375rem)*var(--size));line-height:1.2;text-wrap:balance}.sq:hover .t,.sq.me .t{color:var(--red)}
+/* one wide picture over the whole row, like the nest map */
+.wide{grid-column:1/-1}.wide .pic{aspect-ratio:2.5}.pic picture{display:contents}.tall .pic{aspect-ratio:64/86}
+/* reels: upright, one column each, in the place of the squares */
+.reel{align-self:start;min-width:0}.reel img{display:block}
+/* they react like the squares: a little bigger, and the title turns red */
+.reel .film{overflow:hidden}.reel iframe,.reel img{transition:transform .6s cubic-bezier(.3,1.2,.5,1)}.reel .film:hover iframe,.reel .film:hover img{transform:scale(1.035)}
+.reel .film a:focus-visible{outline-offset:-4px}.group:has(.reel .film a:hover) h2 a{color:var(--red)}
+.sq small{display:block;font-size:var(--small);line-height:1.35;color:var(--soft);margin-top:.2em;text-wrap:pretty}
+.field{position:relative;flex:1;}
+.field>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.field path.main,.field path.also,.field path.share{fill:none}
+.field path[class]{stroke:var(--ink);stroke-width:1.6;stroke-opacity:.8;transition:stroke var(--calm),stroke-opacity var(--calm)}
+.field path.also,.field path.share{stroke-dasharray:0 6;stroke-width:2.4;stroke-opacity:.75;stroke-linecap:round}
+.pick path[class]{stroke-opacity:.12}
+.pick path.on{stroke:var(--red);stroke-opacity:1}
+.node{position:absolute;left:0;top:0;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hold,.hold .node{cursor:grabbing}
+.node .art{transition:transform .55s cubic-bezier(.3,2.2,.5,1),opacity var(--calm)}
+.proj:hover .art,.proj.me .art{transform:scale(1.2)}
+/* narrow map: icons only, names appear with a chosen word or under your finger */
+.bare .proj{width:calc(66px*var(--m,1))}
+.bare .proj .art{margin:0}
+.bare .proj .t{position:absolute;left:50%;top:100%;transform:translateX(-50%);width:max-content;max-width:120px;opacity:0;pointer-events:none}
+.pick .bare .proj:not(.on) .t{opacity:0}
+.bare .proj.me .t,.bare .proj.on .t{opacity:1}
+.word{font-family:var(--words);font-size:calc(var(--key)*var(--m,1));line-height:1.1;color:var(--red);padding:5px 9px}
+.proj{width:max(96px,calc(148px*var(--m,1)));font-size:max(var(--small),calc(var(--base)*var(--m,1)));line-height:1.2}
+.proj .art{width:calc(66px*var(--m,1));height:calc(55px*var(--m,1));margin:0 auto 4px}
+.proj .art:not(.ic){width:calc(88px*var(--m,1));height:calc(66px*var(--m,1))}
+
+.node .t{transition:color var(--calm),opacity var(--calm)}
+.pick .proj:not(.on) .art,.pick .field:not(.bare) .proj:not(.on) .t{opacity:.35}
+.proj.me .t{color:var(--red)}
+.note{position:absolute;left:0;top:0;z-index:3;width:max-content;max-width:322px;padding:8px 12px;background:var(--paper);pointer-events:none;visibility:hidden}
+.note small{display:block;font-size:var(--small);line-height:1.35;color:var(--soft)}
+.note p{font-size:var(--read);line-height:1.22;text-wrap:pretty;margin-top:2px;max-width:273px}
+.bare .note{max-width:219px}.bare .note p{max-width:195px}
+.peek{display:flex;gap:6px;align-items:flex-end;margin-bottom:7px}.peek img{display:block;background:var(--tile)}
+.side{padding-bottom:20px}
+.side small{display:block;font:400 var(--small)/1.35 var(--font);font-stretch:var(--width);color:var(--soft);white-space:normal;max-width:30em}
+.side.held .names{font-size:var(--read);line-height:1.2;margin-top:18px}
+.side.held .names a{padding:4px 0}
+.names a.me,.names a:hover,.names a[aria-current],.groups button:hover,.groups button.me{color:var(--red)}
+.all{margin-top:18px}.all:hover{color:var(--red)}
+
+/* the list */
+.names{font-size:var(--names);line-height:1.2;view-transition-name:names}
+.names a,.groups button{display:block;transition:color var(--calm);text-align:left}
+.groups>li+li{margin-top:.72em}
+.groups sup{font:400 calc(.8125rem*var(--size))/1 var(--font);font-stretch:var(--width);margin-left:.3em;color:var(--soft)}
+.groups ul{font-size:.75em;line-height:1.32;margin-top:.1em}
+
+/* slide show */
+.slides{display:flex;flex-direction:column;height:calc(100vh - var(--head) - var(--foot));min-height:420px;position:sticky;top:0;align-self:start}
+.screen{position:relative;flex:1;min-height:0;width:100%;display:block}
+.screen>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left center;opacity:0;transition:opacity .6s ease}
+.screen>.in{opacity:1}
+.ico{display:grid;place-items:center}.ico svg{width:46%;height:auto}
+.under{display:flex;justify-content:space-between;align-items:baseline;gap:6px 24px;flex-wrap:wrap;padding-top:12px}
+.ttl{font-size:var(--word);line-height:1.15;margin-right:.4em}.ttl:hover{color:var(--red)}
+.cap{color:var(--soft)}
+.ctl{display:flex;gap:16px;align-items:center;white-space:nowrap}.ctl button{padding:6px 0}.ctl button:hover{color:var(--red)}
+.ctl .num{min-width:2.8em;text-align:center;font-variant-numeric:tabular-nums}.play{min-width:3em;text-align:left}
+
+/* the list glides between its places */
+::view-transition-group(names){animation-duration:.65s;animation-timing-function:cubic-bezier(.3,1.35,.5,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+
+/* project */
+.page{padding-bottom:calc(var(--top)*3)}
+.top{align-items:baseline;row-gap:4px;margin-bottom:var(--gap)}.top .of{grid-column:1/5}.top h1{grid-column:5/13}.top h1.of{grid-column:1/13}
+.of,.page h1,.more a{text-wrap:balance}
+.of,.page h1{font-weight:400;line-height:1.15}
+.of{font-size:calc(clamp(1.375rem,2.3vw,2.5rem)*var(--size))}.of a:hover{color:var(--red)}
+.page h1:not(.of){font-size:calc(clamp(1.25rem,1.75vw,1.875rem)*var(--size))}
+.cols{align-items:start}.info{grid-column:1/5;padding-right:1em}.pics{grid-column:5/13}
+.info.stay{position:sticky;top:20px}
+.part{margin-top:calc(var(--top)*2);scroll-margin-top:var(--top)}.part h2{font-weight:400;font-size:calc(clamp(1.5rem,2.4vw,2.5rem)*var(--size));line-height:1.15;margin:0 0 .5em}
+.yr{font-size:calc(clamp(1.125rem,1.4vw,1.5rem)*var(--size));margin-top:1em}
+.txt{font-size:calc(clamp(1.25rem,1.6vw,1.75rem)*var(--size));line-height:1.3;text-wrap:pretty}.txt p+p{margin-top:.8em}
+.go{display:inline-block;margin-top:22px;background:var(--red);color:var(--on-red);padding:.7rem 1.1rem}
+.go:hover{background:var(--ink)}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gut);align-items:start}
+.pics .full,.slogan,.trio{grid-column:1/3}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
+.pics figure button{display:block;width:100%;border:0;padding:0;background:var(--tile);cursor:zoom-in}
+.pics img{display:block;width:100%;height:auto}
+
+.film{position:relative;background:var(--tile)}
+.film button,.film a,.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.pics .film button{cursor:pointer}
+.film img{width:100%;height:100%;object-fit:cover}
+.play-it{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:10px;background:var(--red);color:var(--on-red);padding:.6rem 1rem;transition:background var(--calm)}
+.play-it i{border:solid transparent;border-width:.42em 0 .42em .7em;border-left-color:currentColor}
+.film button:hover .play-it,.film a:hover .play-it{background:var(--ink)}
+/* the nest map, running on its project page */
+.live{position:relative;overflow:hidden;background:var(--tile);height:clamp(420px,calc(100vh - var(--head) - 120px),820px)}
+.live a,.live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.live img{width:100%;height:100%;object-fit:cover}
+.live iframe{opacity:0;pointer-events:none;transition:opacity var(--calm)}.live iframe.in{opacity:1;pointer-events:auto}
+.only svg{width:100%}
+.more{row-gap:12px;padding-bottom:var(--top)}.more a{grid-column:1/5}.more a+a{grid-column:5/13}
+.more a{min-width:0;overflow-wrap:anywhere}
+.more a:hover{color:var(--red)}
+.slogan label{display:block}
+.slogan textarea{display:block;width:100%;font:clamp(2.125rem,1rem + 4.6vw,5rem)/1.1 PROTEST,var(--font);font-stretch:var(--width);text-transform:lowercase;color:var(--red);background:none;border:0;padding:12px 0;resize:none;overflow:hidden}
+
+.vagus textarea{font-family:"Las Vagus",var(--font);font-weight:100;color:var(--ink)}
+.dotted textarea{font-family:"dots.ttf",var(--font);font-size:clamp(2.7rem,1.1rem + 6.4vw,7rem);width:calc(100% + .5em);margin-left:-.5em;padding:.1em 0 .25em .5em;font-weight:1;color:var(--ink);text-transform:lowercase}
+.wt{display:flex!important;align-items:center;gap:1em;min-height:44px}.wt input{flex:1;max-width:22rem;height:44px;margin:0;accent-color:var(--red)}
+.slogan button{padding:.5rem 0;box-shadow:0 1px 0 var(--ink)}
+.slogan button:hover{color:var(--red)}
+.about{align-items:start;padding-bottom:calc(var(--top)*3)}
+.about .big{grid-column:1/5;padding-right:1em;font-size:calc(clamp(1.0625rem,1.38vw,1.5rem)*var(--size));line-height:1.35;text-wrap:pretty}.about .big p+p{margin-top:1em}
+.cv{grid-column:5/13}
+.cv section,.cv li{display:grid;column-gap:var(--gut)}
+.cv section{grid-template-columns:repeat(8,minmax(0,1fr));border-top:1px solid var(--ink);padding:10px 0 26px}
+.cv section:first-child{border:0;padding-top:0}
+.cv h2{grid-column:1/3;font:inherit;font-stretch:var(--width)}.cv ul{grid-column:3/9}
+.cv li{grid-template-columns:repeat(6,minmax(0,1fr));font-variant-numeric:tabular-nums}.cv li+li{margin-top:10px}
+.cv li span{text-wrap:balance}.cv li>span:first-child{grid-column:1/3}.cv li>span+span{grid-column:3/7;overflow-wrap:anywhere}
+.about .big a,.cv a,.txt p a{color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:var(--on-red);color:var(--ink)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr);justify-items:center;padding:12px 16px}
+dialog img{max-width:100%;max-height:100%;object-fit:contain;min-height:0}
+dialog button{justify-self:end;padding:8px}
+@media(max-width:760px){.proj{width:96px}}
+@media(max-width:760px){
+  :root{--edge:1rem;--top:1rem;--head:64px;--swan:29px;--key:1.95rem}
+  header{display:flex;flex-wrap:wrap;gap:0 16px}.name{margin-right:auto}
+  .abt{padding:0 0 14px}
+  .split{display:flex;flex-direction:column}
+  /* on a phone there is no map: the work comes first, two squares in a row */
+  .stage{display:none}.works{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px var(--gut)}.group{grid-column:1/-1;row-gap:14px}.group[style*="--n:1"] .sq{grid-column:1/-1}.group[style*="--n:1"] .pic:has(svg){aspect-ratio:2}.group[style*="--n:1"] .pic svg{padding:9%}.wide .pic{aspect-ratio:1}.home{padding-top:10px}
+  .names{font-size:1.625rem}.names a,.groups button{padding:5px 0}.groups ul{font-size:1.25rem}
+  .slides{order:-1;position:static;align-self:stretch;height:auto;min-height:0;padding:4px 0 20px}.screen{flex:none;height:46vh}.screen>*{object-position:center bottom}
+  .top,.cols,.about{display:block}.of{font-size:calc(1.25rem*var(--size))}.page h1{font-size:calc(1.75rem*var(--size))!important}
+  .live{height:clamp(380px,62vh,560px)}
+  .info{margin-bottom:26px;padding:0}.info.stay{position:static}
+  .more a,.more a+a{grid-column:1/13;padding:6px 0}
+  .about .big{margin-bottom:36px;padding:0}
+  .cv h2{grid-column:1/9;margin-bottom:8px}.cv ul{grid-column:1/9}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
