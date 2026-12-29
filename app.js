@@ -22,7 +22,7 @@ const ICONS = {
   press: '<rect x="24" y="12" width="72" height="76"/><path d="M60 24L82 78H70L66 67H54L50 78H38ZM57 57H63L60 47Z" fill="var(--tile)" fill-rule="evenodd"/>'
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const img = (f, alt = "") => `<img src="img/${f}.webp" width="${SIZES[f][0]}" height="${SIZES[f][1]}" alt="${esc(alt)}" loading="lazy">`;
+const img = (f, alt = "") => `<img src="${f}.webp" width="${SIZES[f][0]}" height="${SIZES[f][1]}" alt="${esc(alt)}" loading="lazy">`;
 const icon = p => `<svg viewBox="0 0 120 100" fill="var(--red)" aria-hidden="true">${ICONS[p.icon]}</svg>`;
 const art = p => mode === "photo" && p.images.length ? `<span class="art">${img(p.images[0][0])}</span>` : `<span class="art ic">${icon(p)}</span>`;
 /* small copy of the first picture (img/small), fitted into a box of w × h */
@@ -86,7 +86,7 @@ const reelsOf = p => (p.reels || []).map(([f, label]) => `<div class="reel" data
 /* ---- The squares under the map: all the work, group by group. Around a chosen word: only its projects, with the reason ---- */
 const slug = s => String(s).toLowerCase().replace(/\W+/g, "-").replace(/^-|-$/g, "") || "x";
 const partId = (b, i) => /^[\x20-\x7e]+$/.test(b.title) ? slug(b.title) : "part-" + (i + 1);   // a title in another alphabet gets a number
-const square = (p, [f, label, part, lang] = [], why) => `<a class="sq${why ? "" : p.wide ? " wide" : p.tall ? " tall" : ""}" href="${url(p)}${part && !why ? "/" + part : ""}" data-id="${p.id}"><span class="pic">${f ? `${p.wide && !why ? `<picture><source media="(max-width:760px)" srcset="img/sq/${f}.webp">` : ""}<img src="img/${p.uncut || p.wide && !why ? "" : "sq/"}${f}${p.tall && !why ? "_tall" : ""}.webp" width="640" height="${p.tall && !why ? 860 : 640}" alt="" loading="lazy">${p.wide && !why ? "</picture>" : ""}` : icon(p)}</span><span class="t"${lang ? ` lang="${lang}"` : ""}>${label || name(p)}</span>${why ? `<small>${tie(why)}</small>` : ""}</a>`;
+const square = (p, [f, label, part, lang] = [], why) => `<a class="sq${why ? "" : p.wide ? " wide" : p.tall ? " tall" : ""}" href="${url(p)}${part && !why ? "/" + part : ""}" data-id="${p.id}"><span class="pic">${f ? `${p.wide && !why ? `<picture><source media="(max-width:760px)" srcset="img/sq/${f}.webp">` : ""}<img src="${p.uncut || p.wide && !why ? "" : "img/sq/"}${f}${p.tall && !why ? "_tall" : ""}.webp" width="640" height="${p.tall && !why ? 860 : 640}" alt="" loading="lazy">${p.wide && !why ? "</picture>" : ""}` : icon(p)}</span><span class="t"${lang ? ` lang="${lang}"` : ""}>${label || name(p)}</span>${why ? `<small>${tie(why)}</small>` : ""}</a>`;
 const squaresOf = p => p.squares || [[face(p)]];
 const worksHTML = held => {
   if (held) { const ps = WORKS.filter(p => p.links[held]); return `<div class="chosen"><h2>${WORDS[held].name}</h2><button type="button" class="all">← All projects</button></div>${ps.map(p => square(p, [squaresOf(p)[0][0]], p.links[held])).join("")}` }
@@ -174,7 +174,7 @@ function connections(first) {
         const pic = !seen.length ? "" : p ? peek(p, bare ? 195 : 273, bare ? 130 : 215, shot) : seen.slice(0, 3).map(q => peek(q, bare ? 78 : 94, 78)).join("");
         note.el.innerHTML = (pic && `<div class="peek">${pic}</div>`) + (p ? `<small>${esc(p.kind)}${p.year ? ", " + p.year : ""}</small>${p.about ? `<p>${tie(esc(p.about), 0)}</p>` : SITE.showGaps ? '<p><span class="gap">To add: one sentence</span></p>' : ""}`
           : `<small>${WORKS.filter(q => q.links[id]).length} projects</small>`);
-        $$("img", note.el).forEach(i => i.onerror = () => { i.onerror = null; i.src = i.src.replace("img/small/", "img/") });   // no small copy yet: use the large one
+        $$("img", note.el).forEach(i => i.onerror = () => { i.onerror = null; i.src = i.src.replace("img/small/", "") });   // no small copy yet: use the large one
         note.shot = shot; note.w = note.el.offsetWidth / 2; note.h = note.el.offsetHeight / 2; note.id = id; note.side = -1;
         const t = p && field.classList.contains("bare") && $(".t", n.el);   // on a phone the name hangs outside the icon
         n.nw = t ? Math.max(n.w, t.offsetWidth / 2) : n.w; n.nh = t ? t.offsetHeight : 0;
@@ -380,14 +380,14 @@ function slides() {
   }, SECONDS * 1000) };
   const paint = quiet => {
     const s = all[at], old = $$(".screen > *");
-    screen.insertAdjacentHTML("beforeend", s.f ? `<img src="img/${s.f}.webp" alt="${esc(s.c)}">` : `<span class="ico">${icon(s.p)}</span>`);
+    screen.insertAdjacentHTML("beforeend", s.f ? `<img src="${s.f}.webp" alt="${esc(s.c)}">` : `<span class="ico">${icon(s.p)}</span>`);
     const now = screen.lastElementChild; requestAnimationFrame(() => requestAnimationFrame(() => { now.classList.add("in"); old.forEach(o => { o.classList.remove("in"); setTimeout(() => o.remove(), 650) }) }));
     screen.setAttribute("aria-label", "Open " + s.p.title); $(".ttl").innerHTML = name(s.p); $(".ttl").href = screen.href = url(s.p); $(".cap").textContent = s.c || s.p.kind; $(".num").textContent = `${s.n} / ${s.of}`;
     if (s.p !== last) {
       $$("a[data-id]", side).forEach(a => a.classList.toggle("me", a.dataset.id === s.p.id));
       if (last && !quiet) touchSound(s.p.id, .8); last = s.p;
     }
-    const next = all[(at + 1) % all.length]; if (next.f) new Image().src = `img/${next.f}.webp`;
+    const next = all[(at + 1) % all.length]; if (next.f) new Image().src = `${next.f}.webp`;
     tick();
   };
   const move = d => { at = (at + d + all.length) % all.length; paint() };
